@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Teen Patti</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#05051a;color:#fff;font-family:Arial}
+.wrap{max-width:420px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.top{background:#05051a;border-bottom:1px solid #1e3a8a;padding:12px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:20}
+.top a{font-size:28px;color:#fff;text-decoration:none}
+.bal{margin-left:auto;background:#0a0a00;border:1px solid #ffd700;border-radius:20px;padding:7px 13px;font-weight:900;color:#ffd700}
+.music{width:36px;height:36px;border-radius:50%;border:1px solid #00e5ff;background:#01010f;color:#fff;font-size:17px}
+.live{font-size:11px;color:#2ecc71;text-align:center;padding:7px}
+.history{background:#0a0a1a;border-radius:12px;margin:10px 14px 0;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:12px}
+.hDot{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:900}
+.hW{background:#2ecc71;color:#000}.hL{background:#ff3b3b;color:#fff}.hP{background:#555;color:#fff}
+.table{flex:1;padding:16px 14px}
+.head{display:flex;align-items:center;gap:10px}
+.avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:30px;border:2px solid #ffd700;background:linear-gradient(135deg,#ff9a00,#ff2d95)}
+.avatar.you{border-color:#2ecc71;background:linear-gradient(135deg,#00e5ff,#0077ff)}
+.head b{font-size:13px}.head small{display:block;color:#8a9ab8;font-size:10px}
+.hand{margin-left:auto;font-weight:900;color:#ffd700;background:#01010f;border:1px solid #ffd700;padding:5px 10px;border-radius:20px;font-size:13px}
+.cards{display:flex;justify-content:center;gap:12px;margin-top:12px;min-height:104px}
+.pc{width:70px;height:104px;background:linear-gradient(180deg,#fff,#e8e8e8);border-radius:14px;display:grid;place-items:center;text-align:center;font-weight:900;box-shadow:0 10px 22px rgba(0,0,0,.5);animation:deal .5s ease both}
+.pc .v{font-size:24px}.pc .s{font-size:30px}
+.back{width:70px;height:104px;background:linear-gradient(135deg,#ff2d95,#ffd700,#00e5ff);background-size:200% 200%;border:2px solid #fff;border-radius:14px;display:grid;place-items:center;font-size:28px;animation:deal .5s ease both,shine 1.2s infinite}
+@keyframes deal{from{transform:translateY(-50px) rotate(-18deg) scale(.5);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes shine{50%{background-position:100% 100%}}
+.pc:nth-child(2),.back:nth-child(2){animation-delay:.15s}.pc:nth-child(3),.back:nth-child(3){animation-delay:.3s}
+.pc.winCard{border:3px solid #ffd700;box-shadow:0 0 26px #ffd700;animation:winCard .7s infinite}
+@keyframes winCard{50%{transform:translateY(-14px) scale(1.12) rotate(3deg)}}
+.empty{width:70px;height:104px;border:2px dashed #2a4a7a;border-radius:14px;display:grid;place-items:center;color:#2a4a7a;font-size:28px}
+.vs{text-align:center;color:#8a9ab8;font-size:11px;font-weight:900;letter-spacing:4px;margin:14px 0}
+.msg{text-align:center;font-size:14px;color:#00e5ff;font-weight:800;min-height:20px;margin-top:10px}
+.bottom{background:#05051a;border-top:1px solid #1e3a8a;padding:14px}
+.betRow{display:flex;align-items:center;gap:8px}
+.betRow button{background:#01010f;border:1px solid #1e3a8a;color:#fff;padding:11px 14px;border-radius:10px;font-weight:900}
+.betRow button.on{background:linear-gradient(180deg,#00e5ff,#0077ff);transform:scale(1.06)}
+.betInput{flex:1;background:#01010f;border:1px solid #ffd700;border-radius:10px;padding:11px;text-align:center;color:#ffd700;font-weight:900}
+.pot{display:flex;justify-content:space-between;font-size:12px;color:#8a9ab8;margin-top:10px}
+.play{width:100%;background:linear-gradient(180deg,#00e5ff,#0077ff);border:none;color:#fff;padding:15px;border-radius:12px;font-weight:900;font-size:16px;margin-top:10px}
+.show{width:100%;background:linear-gradient(180deg,#ffd700,#ff8c00);border:none;color:#000;padding:14px;border-radius:12px;font-weight:900;margin-top:8px}
+.pack{width:100%;background:transparent;border:none;color:#ff5a5a;padding:10px;font-weight:800}
+.winBox{background:#052e1a;border:1px solid #2ecc71;border-radius:16px;padding:16px;text-align:center;margin-top:10px;animation:winGlow 1s infinite}
+@keyframes winGlow{50%{box-shadow:0 0 32px #2ecc71}}
+.loseBox{background:#2e0a0a;border:1px solid #ff3b3b;border-radius:12px;padding:12px;text-align:center;margin-top:10px}
+.shake{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.coin{position:absolute;top:-30px;font-size:26px;animation:fall 2.5s ease-in forwards;z-index:50}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+.bigWin{font-size:30px;animation:bounce .8s infinite}
+/* ===== BEAUTIFUL LOADING SYSTEM ===== */
+#tpLoading{position:fixed;inset:0;background:radial-gradient(600px 400px at 50% 0%,#1e3a8a,#05051a 70%);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;transition:opacity .5s}
+#tpLoading.hide{opacity:0;pointer-events:none}
+.tpLoadCards{display:flex;gap:10px}
+.tpLoadCards div{width:56px;height:80px;background:linear-gradient(180deg,#fff,#e8e8e8);border-radius:10px;display:grid;place-items:center;font-size:26px;font-weight:900;color:#e11d48;box-shadow:0 10px 22px rgba(0,0,0,.5);animation:loadCard 1s infinite}
+.tpLoadCards div:nth-child(2){animation-delay:.15s;color:#111}
+.tpLoadCards div:nth-child(3){animation-delay:.3s;color:#0a7a2e}
+@keyframes loadCard{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(4deg)}}
+.tpLoadTitle{font-size:34px;font-weight:900;color:#ffd700;letter-spacing:1px}
+.tpLoadTitle span{color:#00e5ff}
+.tpLoadSub{font-size:12px;letter-spacing:4px;color:#8a9ab8}
+.tpLoadBar{width:220px;height:8px;background:#1e3a8a;border-radius:10px;overflow:hidden}
+#tpLoadFill{height:100%;width:0%;background:linear-gradient(90deg,#ffd700,#00e5ff);transition:width .15s}
+#tpLoadPct{font-size:13px;font-weight:900;color:#ffd700}
+.tpLoadMsg{font-size:12px;color:#8a9ab8}
+@keyframes bounce{50%{transform:scale(1.18)}}
+</style></head><body>
+<!-- BEAUTIFUL LOADING -->
+<div id="tpLoading">
+  <div class="tpLoadCards"><div>A♥</div><div>K♠</div><div>Q♣</div></div>
+  <div class="tpLoadTitle">TEEN <span>PATTI</span></div>
+  <div class="tpLoadSub">S999 • OFFICIAL GAME</div>
+  <div class="tpLoadBar"><div id="tpLoadFill"></div></div>
+  <div id="tpLoadPct">0%</div>
+  <div class="tpLoadMsg" id="tpLoadMsg">Connecting...</div>
+</div>
+<div class="wrap" id="wrap">
+<div class="top"><a href="index.html">‹</a><b>🃏 Teen Patti</b><button class="music" onclick="tpMusic()" id="musicBtn">🔇</button><div class="bal">🪙 <span id="tpBal">999</span></div></div>
+<div class="live">● LIVE • 12,480 Online</div>
+<div class="history"><b>History:</b><div id="tpHistory" style="display:flex;gap:6px"><span style="color:#555">—</span></div><span id="tpStats" style="margin-left:auto;color:#8a9ab8">0W - 0L</span></div>
+<div class="table">
+<div class="head"><div class="avatar">👦</div><div><b>DEALER • ARYAN</b><small>Pro Player</small></div><div class="hand" id="tpDealerHand">—</div></div>
+<div class="cards" id="tpDealerCards"><div class="empty">?</div><div class="empty">?</div><div class="empty">?</div></div>
+<div class="vs">— VS —</div>
+<div class="head"><div class="avatar you">🧑</div><div><b>YOU</b><small>Your Cards</small></div><div class="hand" id="tpMyHand" style="border-color:#2ecc71;color:#2ecc71">—</div></div>
+<div class="cards" id="tpMyCards"><div class="empty">?</div><div class="empty">?</div><div class="empty">?</div></div>
+<div class="msg" id="tpMsg">Bet select karo, PLAY dabao</div>
+<div id="tpResult"></div>
+</div>
+<div class="bottom">
+<div class="betRow"><button onclick="tpSetBet(10,this)">10</button><button onclick="tpSetBet(50,this)" class="on">50</button><button onclick="tpSetBet(100,this)">100</button><button onclick="tpSetBet(500,this)">500</button><div class="betInput">PKR <span id="tpBet">50</span></div></div>
+<div class="pot"><span>Pot: <b style="color:#fff">PKR <span id="tpPot">0</span></b></span><span>Win: <b style="color:#ffd700">PKR <span id="tpWin">100</span></b></span></div>
+<button class="play" id="playBtn" onclick="tpDeal()">▶ PLAY</button>
+<button class="show" onclick="tpShow()" style="display:none" id="showBtn">SHOW 🔥</button>
+<button class="pack" onclick="tpPack()" style="display:none" id="packBtn">Pack kar do</button>
+</div>
+</div>
+<script>
+// ===== BEAUTIFUL LOADING SYSTEM =====
+let tpLoadP = 0;
+let tpLoadTimer = setInterval(()=>{
+  tpLoadP += Math.floor(Math.random()*12)+6;
+  if(tpLoadP >= 100){ tpLoadP = 100; clearInterval(tpLoadTimer); }
+  document.getElementById('tpLoadFill').style.width = tpLoadP+'%';
+  document.getElementById('tpLoadPct').textContent = tpLoadP+'%';
+  document.getElementById('tpLoadMsg').textContent = tpLoadP<40?'Connecting...':tpLoadP<80?'Loading Cards...':'Almost Ready...';
+  if(tpLoadP>=100){
+    setTimeout(()=>{
+      document.getElementById('tpLoading').classList.add('hide');
+      s999_getBalance();
+    },400);
+  }
+},180);
+let tpBetAmt=50,tpMy=[],tpDealer=[],tpPlaying=false,tpHist=[];
+let audioCtx=null,musicOn=false,musicTimer=null;
+function tpMusic(){musicOn=!musicOn;document.getElementById('musicBtn').textContent=musicOn?'🔊':'🔇';if(!musicOn){clearInterval(musicTimer);return}if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();let notes=[523,659,784,659,880,784,659,523];let i=0;musicTimer=setInterval(()=>{if(!musicOn)return;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=notes[i%notes.length];g.gain.value=0.04;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.3);i++},350)}
+function tpSound(win){if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=win?880:200;g.gain.value=0.08;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+0.4)}
+// --- S999 CONNECT - BALANCE EK HI SERVER SE ---
+let SUPABASE_URL = 'https://npbddzvajobwtbelialw.supabase.co';
+let SUPABASE_KEY = 'sb_publishable_94gVYGFNdCynYBkBsi5qsg_uFl9bNSg';
+let GAME_SECRET = 'S999-GAME-786-SECRET';
+let UID = new URLSearchParams(location.search).get('uid') || new URLSearchParams(location.search).get('id') || localStorage.getItem('s999_uid') || '';
+if(UID){ localStorage.setItem('s999_uid', UID); }
+let tpBalance = 0;
+function getBal(){ return tpBalance; }
+function setBal(v){
+  let delta = Math.round(v - tpBalance);
+  tpBalance = v;
+  document.getElementById('tpBal').textContent = v;
+  if(delta !== 0) s999_update(delta);
+}
+async function s999_getBalance(){
+  if(!UID) return;
+  try{
+    let r = await fetch(SUPABASE_URL + '/rest/v1/rpc/game_get_balance', {method:'POST', headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'}, body: JSON.stringify({p_secret:GAME_SECRET, p_uid: UID})});
+    let b = await r.json();
+    if(typeof b === 'number' && b !== -999999){ tpBalance = b; document.getElementById('tpBal').textContent = b; }
+  }catch(e){}
+}
+async function s999_update(amount){
+  if(!UID) return;
+  try{
+    await fetch(SUPABASE_URL + '/rest/v1/rpc/game_balance', {method:'POST', headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY,'Content-Type':'application/json'}, body: JSON.stringify({p_secret:GAME_SECRET, p_uid:UID, p_amount:Math.round(amount)})});
+  }catch(e){}
+}
+function suitColor(s){return (s=='♥'||s=='♦')?'#e11d48':(s=='♣'?'#0a7a2e':'#111')}
+function tpCard(c,hide,win){if(hide)return '<div class="back">🂠</div>';let col=suitColor(c.s);return '<div class="pc'+(win?' winCard':'')+'"><span style="color:'+col+'"><span class="v">'+c.v+'</span><br><span class="s">'+c.s+'</span></span></div>'}
+function tpRender(hide,winSide){document.getElementById('tpMyCards').innerHTML=tpMy.map(c=>tpCard(c,false,winSide=='me')).join('');document.getElementById('tpDealerCards').innerHTML=tpDealer.map(c=>tpCard(c,hide,winSide=='dealer')).join('')}
+function tpCoins(){for(let i=0;i<22;i++){let e=document.createElement('div');e.className='coin';e.textContent=['🪙','💰','🎉','⭐','💎'][i%5];e.style.left=(Math.random()*90)+'%';e.style.animationDelay=(Math.random()*0.8)+'s';document.getElementById('wrap').appendChild(e);setTimeout(()=>e.remove(),3000)}}
+function tpAddHist(r){tpHist.unshift(r);if(tpHist.length>5)tpHist.pop();let w=tpHist.filter(x=>x=='W').length;let l=tpHist.filter(x=>x!='W').length;document.getElementById('tpHistory').innerHTML=tpHist.map(x=>'<div class="hDot '+(x=='W'?'hW':x=='P'?'hP':'hL')+'">'+x+'</div>').join('');document.getElementById('tpStats').textContent=w+'W - '+l+'L';}
+function tpResetRound(){tpPlaying=false;document.getElementById('showBtn').style.display='none';document.getElementById('packBtn').style.display='none';document.getElementById('tpPot').textContent='0';document.getElementById('playBtn').textContent='▶ PLAY';}
+function tpSetBet(v,el){if(tpPlaying)return;tpBetAmt=v;document.getElementById('tpBet').textContent=v;document.getElementById('tpWin').textContent=v*2;document.querySelectorAll('.betRow button').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+function tpVal(v){return v=='A'?14:v=='K'?13:v=='Q'?12:v=='J'?11:parseInt(v)}
+function tpScore(h){let vs=h.map(c=>tpVal(c.v)).sort((a,b)=>b-a);let flush=h.every(c=>c.s==h[0].s);let seq=(vs[0]-vs[1]==1&&vs[1]-vs[2]==1)||(vs[0]==14&&vs[1]==3&&vs[2]==2);let trail=vs[0]==vs[1]&&vs[1]==vs[2];let pair=vs[0]==vs[1]||vs[1]==vs[2];let rank=trail?6:flush&&seq?5:seq?4:flush?3:pair?2:1;let pv=pair?(vs[0]==vs[1]?vs[0]:vs[1]):0;return{rank:rank,vs:vs,pair:pv}}
+function tpName(s){return ['','High Card','Pair','Color','Sequence','Pure Sequence','Trail'][s.rank]}
+function tpDeal(){let bal=getBal();if(tpPlaying){document.getElementById('tpMsg').textContent='Pehle SHOW ya PACK karo';return}if(tpBetAmt>bal){alert('Balance Kam Hai!');return}setBal(bal-tpBetAmt);document.getElementById('tpPot').textContent=tpBetAmt*2;document.getElementById('tpResult').innerHTML='';document.getElementById('tpDealerHand').textContent='—';document.getElementById('tpMyHand').textContent='—';let suits=['♥','♦','♠','♣'],vals=['A','K','Q','J','10','9','8','7','6','5','4','3','2'],d=[];suits.forEach(s=>vals.forEach(v=>d.push({v:v,s:s})));d=d.sort(()=>Math.random()-0.5);tpMy=d.slice(0,3);tpDealer=d.slice(3,6);tpPlaying=true;tpRender(true,'');document.getElementById('tpMyHand').textContent=tpName(tpScore(tpMy));document.getElementById('tpMsg').textContent='SHOW ya PACK karo';document.getElementById('showBtn').style.display='block';document.getElementById('packBtn').style.display='block';document.getElementById('playBtn').textContent='▶ PLAY';}
+function tpShow(){if(!tpPlaying){alert('Pehle PLAY dabao');return}let bal=getBal();if(tpBetAmt>bal){alert('Balance Kam Hai!');return}setBal(bal-tpBetAmt);document.getElementById('tpPot').textContent=tpBetAmt*3;let ms=tpScore(tpMy),ds=tpScore(tpDealer);document.getElementById('tpDealerHand').textContent=tpName(ds);let win=false;if(ms.rank>ds.rank)win=true;else if(ms.rank==ds.rank){if(ms.rank==2){win=ms.pair>ds.pair}else{for(let i=0;i<3;i++){if(ms.vs[i]!=ds.vs[i]){win=ms.vs[i]>ds.vs[i];break;}}}}tpRender(false,win?'me':'dealer');tpResetRound();if(win){tpCoins();tpSound(true);setBal(getBal()+tpBetAmt*3);tpAddHist('W');document.getElementById('tpMsg').textContent='🎉 JEET GAYE!';document.getElementById('tpResult').innerHTML='<div class="winBox"><div class="bigWin">🎉 🏆 🎉</div><b style="color:#2ecc71;font-size:22px">YOU WIN + PKR '+tpBetAmt+'</b></div>'}else{tpSound(false);document.getElementById('wrap').classList.add('shake');setTimeout(()=>document.getElementById('wrap').classList.remove('shake'),500);tpAddHist('L');document.getElementById('tpMsg').textContent='Haar gaye';document.getElementById('tpResult').innerHTML='<div class="loseBox"><b style="color:#ff5a5a;font-size:18px">😢 LOSE - PKR '+(tpBetAmt*2)+'</b></div>'}}
+function tpPack(){if(!tpPlaying)return;tpRender(false,'');tpAddHist('P');tpResetRound();document.getElementById('tpMsg').textContent='Pack kar diya';document.getElementById('tpResult').innerHTML='<div class="loseBox"><b style="color:#ff5a5a">PACK - PKR '+tpBetAmt+'</b></div>'}
+s999_getBalance();document.getElementById('tpWin').textContent=tpBetAmt*2;
+</script>
+</body></html>
